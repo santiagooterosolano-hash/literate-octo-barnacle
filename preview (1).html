@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto: Análisis de Muestras de Habla</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+}
+
+/* INTRO */
+#intro{
+    padding:40px;
+}
+
+#intro h1{
+    font-size:28px;
+}
+
+#intro p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.6;
+    margin-top:15px;
+}
+
+#intro button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:12px;
+    background:#00c9a7;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* JUEGO */
+#juego{
+    display:none;
+}
+
+header{
+    padding:20px;
+    font-size:24px;
+    font-weight:600;
+}
+
+.container{
+    max-width:750px;
+    margin:20px auto;
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:20px;
+}
+
+.muestra{
+    background:white;
+    color:#333;
+    padding:20px;
+    border-radius:15px;
+    margin:20px 0;
+    font-size:18px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.est{background:#00c9a7;color:white;}
+.fun{background:#ff6f91;color:white;}
+
+#feedback{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+#exp{
+    margin-top:10px;
+    font-size:15px;
+    background:rgba(255,255,255,0.2);
+    padding:10px;
+    border-radius:10px;
+}
+
+.progress{
+    height:10px;
+    background:#ccc;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.bar{
+    height:10px;
+    background:#00ffcc;
+    width:0%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRODUCCIÓN -->
+<div id="intro">
+<h1>🧠 ENSALADA DE PALABRAS</h1>
+
+<p>
+La ensalada de palabras es una alteración del lenguaje en la que el discurso pierde coherencia y sentido. Puede presentarse de dos formas:
+</p>
+
+<p>
+<strong>🔹 Estructural:</strong> ocurre cuando hay daño en el tejido cerebral, afectando directamente el lenguaje. Se observa incoherencia junto con dificultad en la comprensión.
+</p>
+
+<p>
+<strong>🔹 Funcional:</strong> ocurre cuando el problema está en la organización del pensamiento. El lenguaje puede ser gramaticalmente correcto, pero las ideas no tienen conexión lógica.
+</p>
+
+<p>
+💡 <strong>Clave:</strong><br>
+Si falla el lenguaje → estructural<br>
+Si falla el pensamiento → funcional
+</p>
+
+<button onclick="iniciarJuego()">Comenzar ▶️</button>
+</div>
+
+<!-- JUEGO -->
+<div id="juego">
+
+<header>Analiza la muestra de habla</header>
+
+<div class="container">
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div class="muestra" id="muestra"></div>
+
+<button class="est" onclick="responder('A')">Estructural</button>
+<button class="fun" onclick="responder('B')">Funcional</button>
+
+<p id="feedback"></p>
+<div id="exp"></div>
+
+<button onclick="siguiente()">Siguiente ➡️</button>
+
+</div>
+
+</div>
+
+<script>
+
+function iniciarJuego(){
+document.getElementById("intro").style.display="none";
+document.getElementById("juego").style.display="block";
+}
+
+let casos = [
+
+{
+m:"“Las palabras corren porque el tiempo habla con las ideas…”",
+r:"B",
+e:"El discurso mantiene forma gramatical pero pierde conexión lógica entre ideas, lo que indica alteración del pensamiento y origen funcional."
+},
+
+{
+m:"“Mesa canta verde lápiz corre cielo…” (no comprende)",
+r:"A",
+e:"Lenguaje incoherente junto con alteración de comprensión, lo que sugiere compromiso del sistema lingüístico de origen estructural."
+},
+
+{
+m:"“Empiezo hablando de estudio pero termino en sueños…”",
+r:"B",
+e:"Se observa cambio brusco de temas sin secuencia lógica, característico de descarrilamiento funcional."
+},
+
+{
+m:"“El reloj come silla…” (no responde preguntas)",
+r:"A",
+e:"Incoherencia total del lenguaje con alteración de respuesta, indicando problema estructural."
+},
+
+{
+m:"“Las ideas se mezclan y cambian sin terminar…”",
+r:"B",
+e:"Dificultad para organizar el pensamiento y mantener continuidad, lo que corresponde a un origen funcional."
+},
+
+{
+m:"“Cuchara… cosa… no sé decirlo…”",
+r:"A",
+e:"Falla en acceso léxico (anomia), lo que indica alteración estructural del lenguaje."
+},
+
+{
+m:"“Todo tiene mensajes ocultos y conexiones invisibles…”",
+r:"B",
+e:"Contenido ilógico con estructura conservada, reflejando alteración del pensamiento funcional."
+},
+
+{
+m:"“Verde corre mesa canta…” (sin sentido ni comprensión)",
+r:"A",
+e:"Lenguaje completamente incoherente con compromiso global, típico de origen estructural."
+}
+
+];
+
+let i=0;
+
+function mostrar(){
+document.getElementById("muestra").innerText=casos[i].m;
+document.getElementById("feedback").innerText="";
+document.getElementById("exp").innerText="";
+document.getElementById("bar").style.width=((i/casos.length)*100)+"%";
+}
+
+function responder(op){
+if(op===casos[i].r){
+document.getElementById("feedback").innerText="✅ Correcto";
+document.getElementById("feedback").style.color="#00ffcc";
+}else{
+document.getElementById("feedback").innerText="❌ Incorrecto";
+document.getElementById("feedback").style.color="#ff4d6d";
+}
+document.getElementById("exp").innerText=casos[i].e;
+}
+
+function siguiente(){
+i++;
+if(i>=casos.length){
+alert("🎉 Terminaste el reto");
+i=0;
+}
+mostrar();
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
